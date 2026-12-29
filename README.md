@@ -185,9 +185,13 @@ project-nyc_property_taxes/
 
 ---
 
+## Dashboard
+
+Live at: **https://rodrigofch7.github.io/nyc-property-tax/**, a static page built from this repository's data with labels recomputed on the 20 value bands (exporter: `tools/export_nyc.py` in the Rodrigofch7.github.io repository).
+
 ## Streamlit App
 
-Live at: **https://nycpropertytaxes.streamlit.app**
+The original Streamlit app in `app_deploy/` still runs at https://nycpropertytaxes.streamlit.app. Its borough summary predates the switch from five to 20 value bands.
 
 Three tabs:
 1. **Methodology** — model explanation, feature importance, confusion matrix
