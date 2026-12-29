@@ -52,7 +52,8 @@
   3. Drop decade bin
   4. Drop market value bin
   5. Borough + Building Class only (coarsest fallback)
-- **Market value bin:** `FINMKTTOT_FY2025` split into **20 ventile buckets** across all 1.1M properties. Effective price range within a peer group is much narrower because the other five dimensions filter the population first (e.g. Queens B2 1940s mid-size: $48k spread vs $475k with 5 bins).
+- **Size bin:** residential floor area split into quintiles, but 73% of properties record none, so the cut keeps only two bands, split at 791 sq ft. Every one- and two-family home falls in the lower band, so for most homes the size dimension does not separate peers.
+- **Market value bin:** `FINMKTTOT_FY2025` split into **20 ventile buckets** across all 1.1M properties. Effective price range within a peer group is much narrower because the other five dimensions filter the population first (e.g. among the 951 two-family homes in Queens built in the 1940s, building class B2, the five-band value bin holding the median home spanned $398k of market value; with 20 bins, the 396 homes in that bin split into four groups spanning $61k to $149k).
 - Labels: `overvalued` (>15% above peer median), `undervalued` (>15% below), `fairly_valued` (within ±15%).
 - Generates binary status flags for FY2020–2025 (used as historical features) and a `target_2026` column.
 - Outputs `processed_labeled_data.parquet`.
@@ -102,7 +103,7 @@ Subsampled to 100k rows for tuning; trained on full train set.
 | SGD L1 | 0.7909 | 0.7733 | 0.7456 ± 0.0321 |
 
 ### Non-Linear Model (`non_linear_ml_models.py`)
-LightGBM classifier; subsampled to 300k rows for tuning (20 iterations × 5-fold CV).
+LightGBM classifier; subsampled to 300k rows for tuning (20 iterations × 5-fold CV). The hyperparameters are cached from a search run on an earlier version of the labels, and with cached hyperparameters the final model is also fit on the 300k subsample.
 
 | Model | Test Accuracy | Test F1 Macro |
 |---|---|---|
@@ -110,7 +111,7 @@ LightGBM classifier; subsampled to 300k rows for tuning (20 iterations × 5-fold
 
 **Top features (LightGBM):** `SQFT_PER_UNIT`, `AGE_X_ASSESS_PER_SQFT`, `ASSESS_VS_BLDG_CLASS_MEDIAN`, `ASSESS_VOLATILITY`, `ASSESS_VS_ZIP_MEDIAN`, `COVERAGE_RATIO`, `ASSESS_ACCEL_FY2022`.
 
-**Baseline** (majority class): 0.570
+**Baseline** (majority class): 0.569 accuracy, 0.242 macro F1
 
 ---
 
@@ -121,8 +122,9 @@ LightGBM classifier; subsampled to 300k rows for tuning (20 iterations × 5-fold
 | fairly_valued | 625,030 | 56.3% |
 | overvalued | 245,256 | 22.1% |
 | undervalued | 227,273 | 20.5% |
+| unknown | 12,886 | 1.2% |
 
-Total: **1,110,445** properties (unknowns excluded from model training).
+Total: **1,110,445** properties. The 12,886 unknowns are excluded from model training, leaving 1,097,559.
 
 ---
 
@@ -143,7 +145,7 @@ project-nyc_property_taxes/
 ├── app_deploy/
 │   ├── app.py                          # Streamlit app
 │   ├── borough_summary.json            # Pre-aggregated borough stats
-│   ├── sample_properties.json          # 3 demo properties (one per class)
+│   ├── sample_properties.json          # 100 demo properties
 │   └── nyc.png                         # App icon
 ├── data/
 │   ├── assessment_wide.parquet         # Wide panel FY2020–2026
