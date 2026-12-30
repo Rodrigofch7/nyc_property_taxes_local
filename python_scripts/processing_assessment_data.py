@@ -2,9 +2,11 @@ import pandas as pd
 import os
 import gc
 
+import project_paths as P
+
 # ── Paths ─────────────────────────────────────────────────────────────────────
-DATA_PATH   = "/mnt/c/Users/rodri/Documents/NYC Datasets"
-OUTPUT_PATH = "/mnt/c/Users/rodri/Documents/NYC Datasets/assessment_interim"
+DATA_PATH   = str(P.RAW_DIR)
+OUTPUT_PATH = str(P.INTERIM_DIR)
 os.makedirs(OUTPUT_PATH, exist_ok=True)
 
 # ── Column names (140) ────────────────────────────────────────────────────────
@@ -61,6 +63,24 @@ NUM_COLS = [
 
 # ── File mapping ──────────────────────────────────────────────────────────────
 FILE_MAP = {
+    # FY2020 to FY2022 were first converted by a script that is not in the repository. Run through this script,
+    # they give the same BBLs and identical FINACTTOT, FINACTLAND and FINMKTTOT values, and the same
+    # assessment_wide.parquet (checked 30 Dec 2026).
+    "FY2020": {
+        "tc1":      f"{DATA_PATH}/tc1_20/propmast_tc1_2020.txt",
+        "tc234":    f"{DATA_PATH}/tc24_20/propmast_tc24_2020.txt",
+        "tax_year": "2019/20"
+    },
+    "FY2021": {
+        "tc1":      f"{DATA_PATH}/tc1_21/tc1_21.txt",
+        "tc234":    f"{DATA_PATH}/tc234_21/tc234_21.txt",
+        "tax_year": "2020/21"
+    },
+    "FY2022": {
+        "tc1":      f"{DATA_PATH}/tc1_22/tc1_22.txt",
+        "tc234":    f"{DATA_PATH}/tc234_22/tc1234_22.txt",
+        "tax_year": "2021/22"
+    },
     "FY2023": {
         "tc1":      f"{DATA_PATH}/final_tc1_2023/final_tc1_2023.txt",
         "tc234":    f"{DATA_PATH}/final_tc234_2023/final_tc234_2023.txt",

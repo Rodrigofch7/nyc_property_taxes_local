@@ -1,9 +1,11 @@
 import pandas as pd
 import numpy as np
 
+import project_paths as P
+
 # ── Paths ─────────────────────────────────────────────────────────────────────
-INPUT_PATH  = "/home/rodrigofrancachaves/project-nyc_property_taxes/data/assessment_wide.parquet"
-OUTPUT_PATH = "/home/rodrigofrancachaves/project-nyc_property_taxes/data/processed_labeled_data.parquet"
+INPUT_PATH  = str(P.DATA_DIR / "assessment_wide.parquet")
+OUTPUT_PATH = str(P.DATA_DIR / "processed_labeled_data.parquet")
 
 # ── Config ────────────────────────────────────────────────────────────────────
 THRESHOLD      = 0.15   # ±15% from peer group median

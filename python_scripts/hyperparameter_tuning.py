@@ -23,6 +23,8 @@ import random
 import numpy as np
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 
+import project_paths as P
+
 try:
     from tqdm import tqdm
     HAS_TQDM = True
@@ -31,8 +33,8 @@ except ImportError:
     print("  tip: run 'uv add tqdm' for progress bars")
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-DEFAULT_PARAMS_PATH = "/home/rodrigofrancachaves/project-nyc_property_taxes/models/best_params.json"
-CHECKPOINT_DIR      = "/home/rodrigofrancachaves/project-nyc_property_taxes/models"
+DEFAULT_PARAMS_PATH = str(P.MODEL_DIR / "best_params.json")
+CHECKPOINT_DIR      = str(P.MODEL_DIR)
 
 
 # ── Checkpoint helpers ────────────────────────────────────────────────────────

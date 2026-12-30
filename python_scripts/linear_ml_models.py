@@ -29,11 +29,12 @@ import joblib
 
 from feature_engineering import load_data, engineer_features, prepare_xy, subsample
 from hyperparameter_tuning import tune_sgd
+import project_paths as P
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
-DATA_PATH  = "/home/rodrigofrancachaves/project-nyc_property_taxes/data/processed_labeled_data.parquet"
-MODEL_DIR  = "/home/rodrigofrancachaves/project-nyc_property_taxes/models"
-OUTPUT_DIR = "/home/rodrigofrancachaves/project-nyc_property_taxes/outputs"
+DATA_PATH  = str(P.DATA_DIR / "processed_labeled_data.parquet")
+MODEL_DIR  = str(P.MODEL_DIR)
+OUTPUT_DIR = str(P.OUTPUT_DIR)
 os.makedirs(MODEL_DIR,  exist_ok=True)
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 

@@ -1,7 +1,9 @@
 import pandas as pd
 
+import project_paths as P
+
 # ── Path (WSL format) ────────────────────────────────────────────────
-BASE_PATH = "/mnt/c/Users/rodri/Documents/NYC Datasets/assessment_interim"
+BASE_PATH = str(P.INTERIM_DIR)
 
 # ── Load FY2026 as the base (most recent assessment) ─────────────────
 df_2026 = pd.read_parquet(f"{BASE_PATH}/assessment_FY2026.parquet")
@@ -42,6 +44,6 @@ print(f"\nFinal shape: {df_final.shape}")
 print(df_final.filter(like="FINACTTOT").head())
 
 # ── Save ──────────────────────────────────────────────────────────────
-output_path = "/home/rodrigofrancachaves/project-nyc_property_taxes/data/assessment_wide.parquet"
+output_path = str(P.DATA_DIR / "assessment_wide.parquet")
 df_final.to_parquet(output_path, index=False)
 print(f"\nSaved to: {output_path}")

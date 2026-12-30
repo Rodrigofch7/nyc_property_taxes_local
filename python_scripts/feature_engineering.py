@@ -19,11 +19,11 @@ import numpy as np
 import gc
 from sklearn.preprocessing import LabelEncoder
 
+import project_paths as P
+
 HISTORICAL_YEARS = [2020, 2021, 2022, 2023, 2024, 2025]
 
-DEFAULT_SALES_PATH = (
-    "/home/rodrigofrancachaves/project-nyc_property_taxes/data/sales_clean.parquet"
-)
+DEFAULT_SALES_PATH = str(P.DATA_DIR / "sales_clean.parquet")
 
 
 # ── Sales data loader & feature builder ───────────────────────────────────────

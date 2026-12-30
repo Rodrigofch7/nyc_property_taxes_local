@@ -22,13 +22,14 @@ import warnings
 warnings.filterwarnings("ignore")
 
 # ── Make feature_engineering importable ───────────────────────────────────────
-sys.path.insert(0, "/home/rodrigofrancachaves/project-nyc_property_taxes/python_scripts")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import project_paths as P  # noqa: E402
 
 # ── Paths — adjust if needed ──────────────────────────────────────────────────
-OUTPUT_DIR = "/home/rodrigofrancachaves/project-nyc_property_taxes/outputs"
-MODEL_DIR  = "/home/rodrigofrancachaves/project-nyc_property_taxes/models"
-DATA_PATH  = "/home/rodrigofrancachaves/project-nyc_property_taxes/data/processed_labeled_data.parquet"
-SALES_PATH = "/home/rodrigofrancachaves/project-nyc_property_taxes/data/sales_clean.parquet"
+OUTPUT_DIR = str(P.OUTPUT_DIR)
+MODEL_DIR  = str(P.MODEL_DIR)
+DATA_PATH  = str(P.DATA_DIR / "processed_labeled_data.parquet")
+SALES_PATH = str(P.DATA_DIR / "sales_clean.parquet")
 
 SEP = "=" * 60
 

@@ -3,9 +3,11 @@ import os
 import glob
 import gc
 
+import project_paths as P
+
 # ── Paths ─────────────────────────────────────────────────────────────────────
-data_path   = "/mnt/c/Users/rodri/Documents/NYC Datasets/01.sales_data"
-output_path = "/home/rodrigofrancachaves/project-nyc_property_taxes/data"
+data_path   = str(P.RAW_DIR / "01.sales_data")
+output_path = str(P.DATA_DIR)
 os.makedirs(output_path, exist_ok=True)
 
 # ── 1. Find all sales files (.xls and .xlsx) ──────────────────────────────────
