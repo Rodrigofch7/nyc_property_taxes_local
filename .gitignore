@@ -1,6 +1,12 @@
+# Large intermediate files rebuilt by the pipeline (see README)
+data/raw/
+data/interim/
 data/assessment_wide.parquet
-data/processed_labeled_data.parquet
+
+# Fitted LightGBM model (134 MB): rebuilt by python_scripts/non_linear_ml_models.py
 models/lgbm_model.pkl
+
+# Python
 __pycache__/
 *.pyc
 .venv/
